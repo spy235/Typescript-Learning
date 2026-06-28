@@ -254,7 +254,34 @@ function isChaiOrder(obj: any): obj is ChaiOrder {
 
 ---
 
-## 9. any, unknown, and never
+## 9. Generics
+
+Generics let you write reusable code while keeping the type safe. Instead of hard-coding one type, you use a type parameter that can be replaced with a specific type later.
+
+### Simple generic example
+```ts
+function wrapInArray<T>(item: T): T[] {
+  return [item];
+}
+```
+
+This function works for strings, numbers, objects, or any other type because the type parameter `T` is preserved.
+
+### Why generics are useful
+- reusable logic for different data types
+- better type safety than `any`
+- cleaner APIs for functions, classes, and interfaces
+
+### Another common generic pattern
+```ts
+function identity<T>(value: T): T {
+  return value;
+}
+```
+
+---
+
+## 10. any, unknown, and never
 
 ### any
 Use sparingly because it disables type safety.
@@ -332,3 +359,4 @@ TypeScript gives you:
 - better editor support
 - easier refactoring
 - stronger object modeling through interfaces and classes
+- reusable solutions through generics
